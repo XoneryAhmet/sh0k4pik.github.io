@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technologies clés - Ordinateurs Quantiques</title>
+	<link rel="icon" type="png" href="https://c2.klipartz.com/pngpicture/596/326/sticker-png-atom-icon-physics-icon-computer-computing-quantum-mechanics-quantum-computing-emoji.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
+    <style>
+        :root {
+            --primary-color: #4ecdc4;
+            --secondary-color: #f8cb2e;
+            --background-dark: #1e1e2f;
+            --background-light: #ffffff;
+            --text-dark: #e0e0e0;
+            --text-light: #333333;
+            --transition-speed: 0.3s;
+        }
+	
+			.wide-card {
+			width: 300px; /* Pour occuper presque toute la largeur avec une marge */
+			max-width: 900px;
+			margin: 0 auto; /* Centrer le bloc */
+			padding: 2em;
+			text-align: justify;
+			background: rgba(255, 255, 255, 0.05);
+			box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+			border-radius: 10px;
+			transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+		}
+		
+		.wide-card:hover {
+			transform: scale(1.02);
+			box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+		}
+		
+		.wide-card img {
+			width: 200%;
+			height: 400%;
+			border-radius: 10px;
+			margin-bottom: 1em;
+		}
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-dark);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        body.light-mode {
+            --background-dark: #ffffff;
+            --text-dark: #333333;
+            --primary-color: #4e8cdc;
+            --secondary-color: #ffb400;
+        }
+
+        header {
+            background-color: var(--background-dark);
+            color: var(--text-dark);
+            padding: 1em 0;
+            text-align: center;
+            position: fixed;
+            top: -80px;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: top var(--transition-speed);
+        }
+
+        header:hover {
+            top: 0;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin: 0.5em 0;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color);
+            animation: pulse 3s infinite, colorShift 6s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color);
+            }
+            50% {
+                transform: scale(1.1);
+                text-shadow: 0 0 15px var(--secondary-color), 0 0 30px var(--primary-color);
+            }
+        }
+
+        @keyframes colorShift {
+            0% {
+                color: var(--primary-color);
+                text-shadow: 0 0 10px var(--primary-color);
+            }
+            50% {
+                color: var(--secondary-color);
+                text-shadow: 0 0 15px var(--secondary-color);
+            }
+            100% {
+                color: #ffffff;
+                text-shadow: 0 0 20px #ffffff;
+            }
+        }
+
+        header nav {
+            margin-top: 1em;
+        }
+
+        header nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 1em;
+            padding: 0.5em 1em;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: background-color var(--transition-speed), transform var(--transition-speed);
+        }
+
+        header nav a:hover {
+            background-color: var(--secondary-color);
+            color: var(--background-dark);
+            transform: scale(1.1);
+        }
+
+        main {
+            padding: 2em;
+            padding-top: 150px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2em;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        .tech-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2em;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            text-align: center;
+        }
+
+        .tech-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .tech-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 1em;
+        }
+
+        .tech-card h3 {
+            margin: 0.5em 0;
+            color: var(--secondary-color);
+        }
+
+        .tech-card p {
+            color: var(--text-dark);
+        }
+
+        footer {
+            text-align: center;
+            background: var(--background-dark);
+            color: var(--text-dark);
+            padding: 2em 0;
+            margin-top: 2em;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        #theme-toggle {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            padding: 0.5em 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            background: var(--primary-color);
+            color: var(--background-dark);
+            cursor: pointer;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        #theme-toggle:hover {
+            background: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ordinateurs Quantiques</h1>
+        <button id="theme-toggle">🌙</button>
+        <nav>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/acceuil.html">Accueil</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/definition.html">Définition</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/application.html">Applications</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/technologies.html">Technologies clés</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/en%20savoir%20plus.html">En savoir plus</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/ressources.html">Ressources</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+			<h2 class="section-title">Technologies clés</h2>
+			<div class="container">
+				<div class="tech-card">
+					<img src="https://www.cea.fr/comprendre/PublishingImages/Pages/nouvelles-technologies/essentiel-sur-ordinateur-quantique/bit-quantique.jpg" alt="Superposition">
+					<h3>Superposition</h3>
+					<p>Permet à un qubit d’être dans plusieurs états simultanément, ouvrant la voie à des calculs parallèles massifs.</p>
+				</div>
+				<div class="tech-card">
+					<img src="https://medias.pourlascience.fr/api/v1/images/view/63a41255cae9337c631e203d/wide_700-webp/image.jpg" alt="Intrication">
+					<h3>Intrication</h3>
+					<p>Relie plusieurs qubits, permettant des interactions instantanées entre eux, même à distance.</p>
+				</div>
+				<div class="tech-card">
+					<img src="https://cdn.futura-sciences.com/sources/images/dossier/rte/2404_quantiquetl_intro.jpg" alt="Mesure Quantique">
+					<h3>Mesure Quantique</h3>
+					<p>Détermine l'état d'un qubit tout en influençant l'état des qubits intriqués associés.</p>
+				</div>
+				<div class="tech-card">
+					<img src="https://iifiir.org/uploads/store/ckeditor/picture/656/data/content-3d3404db79f8c2643231eeec0ce44e40.jpg" alt="Système de refroidissement">
+					<h3>Système de refroidissement</h3>
+					<p>
+						Les ordinateurs quantiques nécessitent des températures extrêmement basses, proches du zéro absolu 
+						(-273,15 °C), pour maintenir la stabilité des qubits et réduire le bruit quantique. Ces conditions 
+						sont créées à l'aide de réfrigérateurs à dilution, qui utilisent des mélanges d'hélium pour atteindre 
+						ces températures critiques.
+					</p>
+				</div>
+		</section>
+    </main>
+
+    <footer>
+        <p>&copy; Mon site donc mes droits - Ahmet</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeToggle.textContent = '🌙';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            const isLightMode = body.classList.contains('light-mode');
+            themeToggle.textContent = isLightMode ? '🌙' : '☀️';
+            localStorage.setItem('theme', isLightMode ? 'light' : 'dark');
+        });
+    </script>
+</body>
+</html>

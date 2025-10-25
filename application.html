@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications - Ordinateurs Quantiques</title>
+	<link rel="icon" type="png" href="https://c2.klipartz.com/pngpicture/596/326/sticker-png-atom-icon-physics-icon-computer-computing-quantum-mechanics-quantum-computing-emoji.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
+    <style>
+        :root {
+            --primary-color: #4ecdc4;
+            --secondary-color: #f8cb2e;
+            --background-dark: #1e1e2f;
+            --background-light: #ffffff;
+            --text-dark: #e0e0e0;
+            --text-light: #333333;
+            --transition-speed: 0.3s;
+            --disabled-color: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-dark);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        body.light-mode {
+            --background-dark: #ffffff;
+            --text-dark: #333333;
+            --primary-color: #4e8cdc;
+            --secondary-color: #ffb400;
+        }
+
+        header {
+            background-color: var(--background-dark);
+            color: var(--text-dark);
+            padding: 1em 0;
+            text-align: center;
+            position: fixed;
+            top: -80px;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: top var(--transition-speed);
+        }
+
+        header:hover {
+            top: 0;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin: 0.5em 0;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color);
+            animation: pulse 3s infinite, colorShift 6s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color);
+            }
+            50% {
+                transform: scale(1.1);
+                text-shadow: 0 0 15px var(--secondary-color), 0 0 30px var(--primary-color);
+            }
+        }
+
+        @keyframes colorShift {
+            0% {
+                color: var(--primary-color);
+                text-shadow: 0 0 10px var(--primary-color);
+            }
+            50% {
+                color: var(--secondary-color);
+                text-shadow: 0 0 15px var(--secondary-color);
+            }
+            100% {
+                color: #ffffff;
+                text-shadow: 0 0 20px #ffffff;
+            }
+        }
+
+        header nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 1em;
+            padding: 0.5em 1em;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: background-color var(--transition-speed), transform var(--transition-speed);
+        }
+
+        header nav a:hover {
+            background-color: var(--secondary-color);
+            color: var(--background-dark);
+            transform: scale(1.1);
+        }
+
+        #theme-toggle {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            padding: 0.5em 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            background: var(--primary-color);
+            color: var(--background-dark);
+            cursor: pointer;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        #theme-toggle:hover {
+            background: var(--secondary-color);
+        }
+
+        main {
+            padding: 2em;
+            padding-top: 150px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            margin-top: 50px;
+            margin-bottom: 4em;
+            padding: 2em;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+            transition: opacity var(--transition-speed), transform var(--transition-speed);
+        }
+
+        section h2 {
+            font-size: 2em;
+            margin-bottom: 1em;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        section img {
+            max-width: 100%;
+            height: auto;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        ul li {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1em;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            flex: 1 1 200px;
+        }
+
+        blockquote {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1em;
+            border-left: 4px solid var(--primary-color);
+            font-style: italic;
+            margin: 2em 0;
+            text-align: center;
+        }
+
+        .scroll-container {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 2em 0;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        .scroll-item {
+            flex: 0 0 300px;
+            scroll-snap-align: start;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2em;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            transition: transform var(--transition-speed);
+        }
+
+        .scroll-item:hover {
+            transform: scale(1.05);
+        }
+
+        .scroll-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            background: var(--background-dark);
+            color: var(--text-dark);
+            padding: 2em 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ordinateurs Quantiques</h1>
+        <button id="theme-toggle">🌙</button>
+        <nav>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/acceuil.html">Accueil</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/definition.html">Définition</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/application.html">Applications</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/technologies.html">Technologies clés</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/en%20savoir%20plus.html">En savoir plus</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/ressources.html">Ressources</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Applications potentielles</h2>
+            <ul>
+                <li>🔒 Cryptographie avancée pour sécuriser les données sensibles.</li>
+                <li>📈 Optimisation logistique pour les réseaux complexes.</li>
+                <li>🧪 Découverte accélérée de médicaments.</li>
+                <li>🔬 Simulation moléculaire pour la recherche scientifique.</li>
+                <li>🧮 Résolution de problèmes mathématiques complexes.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Cas concrets</h2>
+            <blockquote>
+                "Les ordinateurs quantiques changent la donne pour la science et la technologie." - Expert quantique
+            </blockquote>
+            <div class="scroll-container">
+                <div class="scroll-item">
+                    <img src="https://www.usinenouvelle.com/mediatheque/2/7/0/001326072_896x598_c.jpg" alt="Structure du Spliceosome de levure visualisée avec le logiciel VTX de la start-up.">
+                    <p>Modélisation moléculaire et code ultra rapide : Qubit pharmaceuticals met la physique quantique au service des labos pharma.</p>
+                </div>
+                <div class="scroll-item">
+                    <img src="https://www.cnrs.fr/sites/default/files/styles/top_left/public/image/Alice%20%26%20Bob.jpg?itok=aIcZmmXF" alt="Projet 2">
+                    <p>Lancement du projet “Optimisation Énergétique des Circuits Quantiques”, avec le CNRS, EDF, Quandela et Alice & Bob.</p>
+                </div>
+                <div class="scroll-item">
+                    <img src="https://cdn.prod.website-files.com/65c0cd3f2acb33427e35b1f6/673b1ed339e86fea4ca5583d_66fd6ea1d510223b323f352c_f0bf23e4-d84d-4aea-b07c-ef90b9192660.jpeg" alt="Projet 3">
+                    <p>Le chiffrement quantique, présenté comme une révolution pour la cybersécurité, pourrait neutraliser les systèmes cryptographiques actuels face à un ordinateur quantique puissant. Cependant, il reste à distinguer entre ses avancées réelles et son usage marketing, soulevant la question de savoir s'il constitue réellement l'avenir de la sécurité des données ou un simple effet de mode.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Mon site donc mes droits - Ahmet</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeToggle.textContent = '🌙';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            const isLightMode = body.classList.contains('light-mode');
+            themeToggle.textContent = isLightMode ? '🌙' : '☀️';
+            localStorage.setItem('theme', isLightMode ? 'light' : 'dark');
+        });
+    </script>
+</body>
+</html>

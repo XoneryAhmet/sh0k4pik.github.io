@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ressources - Ordinateurs Quantiques</title>
+	<link rel="icon" type="png" href="https://c2.klipartz.com/pngpicture/596/326/sticker-png-atom-icon-physics-icon-computer-computing-quantum-mechanics-quantum-computing-emoji.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
+    <style>
+        :root {
+            --primary-color: #4ecdc4;
+            --secondary-color: #f8cb2e;
+            --background-dark: #1e1e2f;
+            --background-light: #ffffff;
+            --text-dark: #e0e0e0;
+            --text-light: #333333;
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-dark);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        body.light-mode {
+            --background-dark: #ffffff;
+            --text-dark: #333333;
+            --primary-color: #4e8cdc;
+            --secondary-color: #ffb400;
+        }
+
+        header {
+            background-color: var(--background-dark);
+            color: var(--text-dark);
+            padding: 1em 0;
+            text-align: center;
+            position: fixed;
+            top: -80px;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: top var(--transition-speed);
+        }
+
+        header:hover {
+            top: 0;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin: 0.5em 0;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color);
+            animation: pulse 3s infinite, colorShift 6s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color);
+            }
+            50% {
+                transform: scale(1.1);
+                text-shadow: 0 0 15px var(--secondary-color), 0 0 30px var(--primary-color);
+            }
+        }
+
+        @keyframes colorShift {
+            0% {
+                color: var(--primary-color);
+                text-shadow: 0 0 10px var(--primary-color);
+            }
+            50% {
+                color: var(--secondary-color);
+                text-shadow: 0 0 15px var(--secondary-color);
+            }
+            100% {
+                color: #ffffff;
+                text-shadow: 0 0 20px #ffffff;
+            }
+        }
+
+        header nav {
+            margin-top: 1em;
+        }
+
+        header nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 1em;
+            padding: 0.5em 1em;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: background-color var(--transition-speed), transform var(--transition-speed);
+        }
+
+        header nav a:hover {
+            background-color: var(--secondary-color);
+            color: var(--background-dark);
+            transform: scale(1.1);
+        }
+
+        main {
+            padding: 2em;
+            padding-top: 150px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            margin-top: 80px;
+            margin-bottom: 4em;
+            padding: 2em;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            transition: opacity var(--transition-speed), transform var(--transition-speed);
+        }
+
+        section h2 {
+            font-size: 2em;
+            margin-bottom: 1em;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        section img {
+            max-width: 100%;
+            height: auto;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: transform var(--transition-speed);
+        }
+
+        section img:hover {
+            transform: scale(1.05);
+        }
+
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+            margin: 1em 0;
+        }
+
+        li {
+            margin: 0.5em 0;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            background: var(--background-dark);
+            color: var(--text-dark);
+            padding: 2em 0;
+            margin-top: 2em;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            section h2 {
+                font-size: 1.5em;
+            }
+
+            header nav a {
+                margin: 0 0.5em;
+                padding: 0.3em 0.5em;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        #theme-toggle {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            padding: 0.5em 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            background: var(--primary-color);
+            color: var(--background-dark);
+            cursor: pointer;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        #theme-toggle:hover {
+            background: var(--secondary-color);
+        }
+
+        .resources-search {
+            margin: 2em auto;
+            max-width: 600px;
+            display: flex;
+            gap: 0.5em;
+        }
+
+        .resources-search input {
+            flex-grow: 1;
+            padding: 0.8em;
+            border: 1px solid var(--primary-color);
+            border-radius: 5px;
+            outline: none;
+            font-size: 1em;
+        }
+
+        .resources-search button {
+            padding: 0.8em 1.5em;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--primary-color);
+            color: var(--background-dark);
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color var(--transition-speed);
+        }
+
+        .resources-search button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .resources-results {
+            margin-top: 2em;
+        }
+
+        .resources-results li {
+            margin: 0.5em 0;
+            padding: 0.8em;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .gif-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gif-container img {
+            width: 80%; /* Adjust the size as needed */
+            max-width: 800px;
+            height: auto;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ordinateurs Quantiques</h1>
+        <button id="theme-toggle">🌙</button>
+        <nav>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/acceuil.html">Accueil</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/definition.html">Définition</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/application.html">Applications</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/technologies.html">Technologies clés</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/en%20savoir%20plus.html">En savoir plus</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/ressources.html">Ressources</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section>
+            <h2>Ressources supplémentaires</h2>
+            <p>Voici quelques livres et articles recommandés pour en savoir plus sur le sujet :</p>
+            <div class="resources-search">
+                <input type="text" id="search-input" placeholder="Rechercher dans les ressources...">
+                <button id="search-btn">Rechercher</button>
+            </div>
+            <ul class="resources-results" id="results-list">
+                <!-- Les résultats de recherche apparaîtront ici -->
+            </ul>
+			<div class="gif-container">
+            <img src="https://trustmyscience.com/wp-content/uploads/2022/12/trou-de-ver-traversable-gravite-quantique-animation-tms.gif" alt="Trou de Ver Traversable">
+			</div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Mon site donc mes droits - Ahmet</p>
+    </footer>
+
+    <script>
+        // Gestion du thème clair/obscur
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeToggle.textContent = '🌙';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            const isLightMode = body.classList.contains('light-mode');
+            themeToggle.textContent = isLightMode ? '🌙' : '☀️';
+            localStorage.setItem('theme', isLightMode ? 'light' : 'dark');
+        });
+
+        // Données des ressources
+		const resources = [
+			{ 
+				title: 'Introduction à l\'informatique quantique - Des fondamentaux à votre première application', 
+				type: 'Livre', 
+				description: 'Un guide pour les scientifiques en informatique.', 
+				link: 'https://www.amazon.fr/Introduction-linformatique-quantique-fondamentaux-application/dp/2409043992/'
+			},
+			{ 
+				title: 'Blockchains, intelligences artificielles, objets connectés, ordinateurs quantiques - Quels risques technologiques ?', 
+				type: 'Livre', 
+				description: 'Un guide essentiel pour comprendre l’impact des technologies émergentes.', 
+				link: 'https://www.amazon.fr/Blockchains-intelligences-artificielles-ordinateurs-quantiques/dp/2409041361/'
+			},
+			{ 
+				title: 'Informatique Quantique: Collection « 60 min pour comprendre »', 
+				type: 'Livre', 
+				description: 'Ce fascicule démystifie l’informatique quantique.', 
+				link: 'https://www.amazon.fr/Informatique-Quantique-Collection-pour-comprendre/dp/2970071118/'
+			},
+			{ 
+				title: 'L’informatique quantique pour les nuls', 
+				type: 'Livre', 
+				description: 'Un ouvrage qui vulgarise l’informatique quantique.', 
+				link: 'https://www.amazon.fr/Informatique-quantique-pour-nuls/dp/2416001242/'
+			},
+			{ 
+				title: 'L’informatique quantique : Enjeux et perspectives', 
+				type: 'Livre', 
+				description: 'Une exploration des enjeux et des perspectives des ordinateurs quantiques.', 
+				link: 'https://www.amazon.fr/Informatique-quantique-Enjeux-perspectives/dp/234003152X/'
+			},
+			{ 
+				title: 'IBM France : Qu’est-ce que l’informatique quantique ?', 
+				type: 'Site web', 
+				description: 'Présentation des principes de l’informatique quantique.', 
+				link: 'https://www.ibm.com/fr-fr/topics/quantum-computing'
+			},
+			{ 
+				title: 'Les ordinateurs quantiques : Décryptage par CNRS Le Journal', 
+				type: 'Article', 
+				description: 'Une analyse approfondie des promesses et défis.', 
+				link: 'https://lejournal.cnrs.fr/articles/ordinateur-les-promesses-de-laube-quantique'
+			},
+			{ 
+				title: 'L’ordinateur quantique expliqué par Polytechnique Insights', 
+				type: 'Article', 
+				description: 'Un article qui explore les bases des ordinateurs quantiques.', 
+				link: 'https://www.polytechnique-insights.com/tribunes/science/lordinateur-quantique-tout-comprendre-en-15-minutes/' 
+			},
+			{ 
+				title: 'Introduction à l’informatique quantique - CEA', 
+				type: 'Article', 
+				description: 'Explications du CEA sur les bases et applications du quantique.', 
+				link: 'https://www.cea.fr/comprendre/Pages/Physique-chimie/Informatique-quantique.aspx'
+			},
+			{ 
+				title: 'L’informatique quantique - Futura Sciences', 
+				type: 'Article', 
+				description: 'Un dossier complet vulgarisant les concepts.', 
+				link: 'https://www.futura-sciences.com/tech/dossiers/tech-informatique-quantique-revolution-informatique-317/'
+			},
+			{ 
+				title: 'Comprendre les ordinateurs quantiques - Sciences et Avenir', 
+				type: 'Article', 
+				description: 'Un guide pour démystifier l’informatique quantique.', 
+				link: 'https://www.sciencesetavenir.fr/high-tech/comprendre-les-ordinateurs-quantiques_151574'
+			},
+			{ 
+				title: 'Explications visuelles sur l’informatique quantique', 
+				type: 'Vidéo', 
+				description: 'Une introduction vidéo de Science Étonnante.', 
+				link: 'https://youtu.be/oJ5mZ8NBOZk'
+			},
+			{ 
+				title: 'L’ordinateur quantique : Promesses et limites', 
+				type: 'Vidéo', 
+				description: 'Une analyse détaillée par e-penser.', 
+				link: 'https://youtu.be/PAEKXCK1mzM'
+			},
+			{ 
+				title: 'Le quantique expliqué à ma grand-mère', 
+				type: 'Vidéo', 
+				description: 'Une vulgarisation des concepts par le Youtubeur Chat Sceptique.', 
+				link: 'https://youtu.be/vzLsa-Fpq00'
+			},
+			{ 
+				title: 'Comment fonctionne un ordinateur quantique ? - Jamy', 
+				type: 'Vidéo', 
+				description: 'Jamy explique simplement les bases de l’informatique quantique.', 
+				link: 'https://youtu.be/Ggxb5U5MP7M'
+			},
+			{ 
+				title: 'Pionnier : Alain Aspect', 
+				type: 'Scientifique', 
+				description: 'Physicien français ayant étudié les phénomènes quantiques et la non-localité.', 
+				link: 'https://fr.wikipedia.org/wiki/Alain_Aspect'
+			},
+			{ 
+				title: 'Pionnier : Richard Feynman', 
+				type: 'Scientifique', 
+				description: 'Il a introduit l’idée des ordinateurs quantiques.', 
+				link: 'https://fr.wikipedia.org/wiki/Richard_Feynman'
+			},
+			{ 
+				title: 'Pionnier : David Deutsch', 
+				type: 'Scientifique', 
+				description: 'Inventeur du concept d’ordinateur quantique universel.', 
+				link: 'https://fr.wikipedia.org/wiki/David_Deutsch'
+			},
+			{ 
+				title: 'France Quantum : Initiative Française', 
+				type: 'Site web', 
+				description: 'Portail consacré aux initiatives françaises dans l’informatique quantique.', 
+				link: 'https://www.france-quantum.fr/'
+			},
+			{ 
+				title: 'Quand la France investit dans le quantique - Les Echos', 
+				type: 'Article', 
+				description: 'Un article sur les investissements français.', 
+				link: 'https://www.lesechos.fr/idees-debats/sciences-prospective/quand-la-france-investit-dans-le-quantique-1370672'
+			},
+			{ 
+				title: 'Cours de physique quantique pour débutants - Université de Strasbourg', 
+				type: 'Cours en ligne', 
+				description: 'Cours en ligne pour comprendre les concepts de base.', 
+				link: 'https://www.unistra.fr/cour-en-ligne-physique-quantique'
+			},
+			{ 
+				title: 'Les promesses de l’ordinateur quantique - Le Monde', 
+				type: 'Article', 
+				description: 'Analyse des avancées et enjeux.', 
+				link: 'https://www.lemonde.fr/sciences/article/2023/01/17/les-promesses-de-l-ordinateur-quantique_6157153_1650684.html'
+			},
+			{ 
+				title: 'La révolution quantique expliquée aux novices', 
+				type: 'Vidéo', 
+				description: 'Présentation par François Forget.', 
+				link: 'https://youtu.be/dKzAGb-BpaE'
+			},
+			{ 
+				title: 'Bibliothèque Numérique Européenne - Ressources sur le quantique', 
+				type: 'Site web', 
+				description: 'Livres et ressources numériques.', 
+				link: 'https://www.europeana.eu/fr'
+			},
+			{ 
+				title: 'INRIA : Informatique Quantique', 
+				type: 'Article', 
+				description: 'État de la recherche et des applications en France.', 
+				link: 'https://www.inria.fr/fr/informatique-quantique'
+			},
+			{ 
+				title: 'Dossier spécial : Ordinateurs quantiques - Science et Vie', 
+				type: 'Article', 
+				description: 'Une exploration des technologies quantiques.', 
+				link: 'https://www.science-et-vie.com/'
+			},
+			{ 
+				title: 'Cryptographie quantique : vers une sécurité inviolable ?', 
+				type: 'Article', 
+				description: 'Exploration de l’utilisation des principes quantiques pour la cryptographie.', 
+				link: 'https://www.futura-sciences.com/tech/definitions/cryptographie-quantique-14789/'
+			},
+			{ 
+				title: 'Le calcul quantique et ses applications en finance', 
+				type: 'Article', 
+				description: 'Comment l’informatique quantique peut transformer la finance.', 
+				link: 'https://www.lesechos.fr/finance-marches/le-calcul-quantique-applications-en-finance-12345678/'
+			},
+			{ 
+				title: 'Quantum Technologies in Europe', 
+				type: 'Site web', 
+				description: 'Présentation des initiatives européennes en informatique quantique.', 
+				link: 'https://qt.eu/'
+			},
+			{ 
+				title: 'L’informatique quantique expliquée par Étienne Klein', 
+				type: 'Vidéo', 
+				description: 'Une vidéo claire et accessible pour comprendre les concepts fondamentaux.', 
+				link: 'https://youtu.be/XB2S6UfxaPA'
+			},
+			{ 
+				title: 'Simulation quantique pour la chimie : Un nouvel horizon', 
+				type: 'Article', 
+				description: 'Les applications des ordinateurs quantiques pour modéliser des systèmes chimiques complexes.', 
+				link: 'https://www.cnrs.fr/fr/simulation-quantique-en-chimie'
+			},
+			{ 
+				title: 'Ordinateurs quantiques et intelligence artificielle : Une combinaison prometteuse', 
+				type: 'Article', 
+				description: 'Une analyse sur la synergie entre l’IA et le quantique.', 
+				link: 'https://www.sciencesetavenir.fr/high-tech/ia-quantique-combinaison-prometteuse_178654'
+			}
+		];
+
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const resultsList = document.getElementById('results-list');
+
+        searchBtn.addEventListener('click', () => {
+            const query = searchInput.value.toLowerCase();
+            resultsList.innerHTML = '';
+            const filteredResources = resources.filter(resource =>
+                resource.title.toLowerCase().includes(query) ||
+                resource.description.toLowerCase().includes(query) ||
+                resource.type.toLowerCase().includes(query)
+            );
+
+            if (filteredResources.length > 0) {
+                filteredResources.forEach(resource => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<strong>${resource.title}</strong> - ${resource.type}<br>${resource.description}<br><a href="${resource.link}" target="_blank">En savoir plus</a>`;
+                    resultsList.appendChild(li);
+                });
+            } else {
+                resultsList.innerHTML = '<li>Aucun résultat trouvé.</li>';
+            }
+        });
+    </script>
+</body>
+</html>

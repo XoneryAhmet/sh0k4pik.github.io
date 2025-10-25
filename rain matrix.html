@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation Matrix Style</title>
+    <style>
+        :root {
+            --matrix-color: #0f0;
+            --background-dark: #000;
+        }
+
+        body {
+            background-color: var(--background-dark);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .computer-container {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #333;
+            border: 8px solid #444;
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .computer-container::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 15px;
+            background: #222;
+            border-radius: 5px;
+        }
+
+        .screen {
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            right: 10px;
+            bottom: 50px;
+            background: black;
+            border-radius: 10px;
+            overflow: hidden; /* Ensures falling digits stay inside the screen */
+        }
+
+        .digit {
+            position: absolute;
+            color: var(--matrix-color);
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            animation: fall linear infinite;
+        }
+
+        .base {
+            position: absolute;
+            bottom: 5px;
+            left: 20%;
+            right: 20%;
+            height: 20px;
+            background: #444;
+            border-radius: 0 0 10px 10px;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100%);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(1000%);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="computer-container">
+        <div class="screen">
+            <!-- Animation inside the screen -->
+        </div>
+        <div class="base"></div>
+    </div>
+    <script>
+        const screen = document.querySelector('.screen');
+
+        // Function to create a new digit
+        function createDigit() {
+            const digit = document.createElement("span");
+            digit.classList.add("digit");
+            digit.textContent = Math.random() > 0.5 ? "0" : "1";
+
+            // Random horizontal position within the screen
+            digit.style.left = Math.random() * 100 + "%";
+
+            // Faster animation duration
+            const duration = Math.random() * 2 + 1; // Between 1s and 2.5s
+            digit.style.animationDuration = duration + "s";
+
+            // Append the digit to the screen
+            screen.appendChild(digit);
+
+            // Remove digit after animation ends
+            setTimeout(() => {
+                digit.remove();
+            }, duration * 1000);
+        }
+
+        // Generate digits continuously
+        setInterval(createDigit, 100); // Faster generation interval
+    </script>
+</body>
+</html>

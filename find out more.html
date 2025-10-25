@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>En savoir plus - Ordinateurs Quantiques</title>
+	<link rel="icon" type="png" href="https://c2.klipartz.com/pngpicture/596/326/sticker-png-atom-icon-physics-icon-computer-computing-quantum-mechanics-quantum-computing-emoji.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
+    <style>
+        :root {
+            --primary-color: #4ecdc4;
+            --secondary-color: #f8cb2e;
+            --background-dark: #1e1e2f;
+            --background-light: #ffffff;
+            --text-dark: #e0e0e0;
+            --text-light: #333333;
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-dark);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        body.light-mode {
+            --background-dark: #ffffff;
+            --text-dark: #333333;
+            --primary-color: #4e8cdc;
+            --secondary-color: #ffb400;
+        }
+
+        header {
+            background-color: var(--background-dark);
+            color: var(--text-dark);
+            padding: 1em 0;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: top var(--transition-speed), background-color var(--transition-speed);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin: 0.5em 0;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color);
+            animation: pulse 3s infinite, colorShift 6s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color);
+            }
+            50% {
+                transform: scale(1.1);
+                text-shadow: 0 0 15px var(--secondary-color), 0 0 30px var(--primary-color);
+            }
+        }
+
+        nav {
+            margin-top: 1em;
+        }
+
+        nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 1em;
+            padding: 0.5em 1em;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: background-color var(--transition-speed), transform var(--transition-speed);
+        }
+
+        nav a:hover {
+            background-color: var(--secondary-color);
+            color: var(--background-dark);
+            transform: scale(1.1);
+        }
+
+        main {
+            padding: 2em;
+            padding-top: 120px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            margin-top: 50px;
+            margin-bottom: 4em;
+            padding: 2em;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+            transition: transform var(--transition-speed), opacity var(--transition-speed);
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            opacity: 1;
+        }
+
+        section h2 {
+            font-size: 2em;
+            margin-bottom: 1em;
+            color: var(--primary-color);
+            position: relative;
+            text-align: center;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .parallax {
+            background-image: url('https://www.journaldugeek.com/app/uploads/2023/07/sycaca.jpg');
+            height: 300px;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            border-radius: 10px;
+            margin: 2em 0;
+        }
+
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 0.5em 0;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            background: var(--background-dark);
+            color: var(--text-dark);
+            padding: 2em 0;
+            margin-top: 2em;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        #theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 0.5em 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            background: var(--primary-color);
+            color: var(--background-dark);
+            cursor: pointer;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            z-index: 2000;
+        }
+
+        #theme-toggle:hover {
+            background: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ordinateurs Quantiques</h1>
+        <button id="theme-toggle">🌙</button>
+        <nav>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/acceuil.html">Accueil</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/definition.html">Définition</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/application.html">Applications</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/technologies.html">Technologies clés</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/en%20savoir%20plus.html">En savoir plus</a>
+            <a href="file:///C:/Users/hp/Documents/code%20serveur%20ordi%20quantique/ressources.html">Ressources</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+			<h2>En savoir plus</h2>
+			<p>Pour mieux comprendre les ordinateurs quantiques et leur impact, voici quelques axes d'approfondissement qui pourraient enrichir vos connaissances :</p>
+			<ul>
+				<li>
+					<strong>Les bases des ordinateurs quantiques :</strong>  
+					Les ordinateurs quantiques reposent sur des concepts issus de la physique quantique, tels que la superposition et l’intrication. Ces principes permettent d’effectuer des calculs bien plus complexes que les ordinateurs traditionnels.  
+					Explorez les notions fondamentales comme les qubits (équivalents quantiques des bits classiques) et les algorithmes quantiques, tels que l’algorithme de Shor ou de Grover.
+				</li>
+				<li>
+					<strong>Applications réelles :</strong>  
+					De nombreuses entreprises et laboratoires travaillent déjà à l'intégration des ordinateurs quantiques dans des domaines variés :
+					<ul>
+						<li>En cryptographie, pour sécuriser les données sensibles face à des cybermenaces.</li>
+						<li>Dans la chimie et la biologie, pour simuler des molécules complexes ou découvrir de nouveaux médicaments.</li>
+						<li>En intelligence artificielle, où les algorithmes quantiques pourraient accélérer considérablement le traitement des données.</li>
+					</ul>
+				</li>
+				<li>
+					<strong>Les défis technologiques :</strong>  
+					Bien que prometteurs, les ordinateurs quantiques sont encore en phase de développement. Leur construction nécessite un environnement ultra-stable et des températures proches du zéro absolu pour éviter les erreurs dues au bruit quantique.
+				</li>
+				<li>
+					<strong>L'impact à venir sur la société :</strong>  
+					Ces machines pourraient transformer des industries entières et résoudre des problèmes jusque-là insolubles, mais elles posent également des questions éthiques. Comment ces technologies seront-elles accessibles ? Qui contrôlera leur usage ?
+				</li>
+				<li>
+					<strong>Les perspectives futures :</strong>  
+					<ul>
+						<li>Les ordinateurs quantiques atteindront-ils un jour la "suprématie quantique" (moment où ils surpasseront systématiquement les ordinateurs classiques) ?</li>
+						<li>Quelles seront les nouvelles découvertes scientifiques rendues possibles grâce à eux dans les 10 prochaines années ?</li>
+					</ul>
+				</li>
+			</ul>
+			<p>*Explorer ces axes vous permettra de mieux saisir les enjeux scientifiques, industriels et sociétaux qui entourent cette technologie révolutionnaire.*</p>
+		</section>
+
+
+        <div class="parallax"></div>
+
+        <section>
+			<h2>Impact global</h2>
+			<p>Les ordinateurs quantiques promettent de révolutionner la recherche scientifique, la cryptographie et bien d'autres domaines.</p>
+			<p>Ils apportent également des solutions inédites à des défis environnementaux et sociétaux majeurs :</p>
+			<ul>
+				<li><strong>Accélération de la recherche scientifique :</strong> Simulation de molécules complexes pour découvrir de nouveaux médicaments et matériaux.</li>
+				<li><strong>Optimisation industrielle :</strong> Réduction des coûts énergétiques et amélioration des chaînes d'approvisionnement.</li>
+				<li><strong>Cryptographie avancée :</strong> Développement de nouveaux protocoles de sécurité face à la menace posée par les algorithmes classiques.</li>
+			</ul>
+
+			<h3>Impact sur le Changement Climatique</h3>
+			<p>Les ordinateurs quantiques offrent une opportunité unique pour résoudre les défis environnementaux et réduire l’impact des activités humaines sur la planète :</p>
+			<ul>
+				<li><strong>Optimisation des énergies renouvelables :</strong> Maximisation de la production dans les parcs éoliens et solaires grâce à une gestion dynamique et précise.</li>
+				<li><strong>Conception de matériaux écologiques :</strong> Découverte de nouvelles structures moléculaires capables de capturer le CO₂ efficacement, favorisant les technologies de séquestration carbone.</li>
+				<li><strong>Prévisions climatiques améliorées :</strong> Modélisation rapide et précise des systèmes météorologiques pour anticiper les catastrophes naturelles et renforcer la résilience des infrastructures.</li>
+				<li><strong>Réduction de l'empreinte carbone :</strong> Optimisation des processus industriels et développement de carburants alternatifs pour des solutions durables.</li>
+			</ul>
+			<blockquote>
+				"Avec les ordinateurs quantiques, nous avons la capacité de non seulement comprendre notre impact sur la planète, mais aussi d'inverser la tendance. Ils sont l'outil le plus prometteur pour bâtir un avenir durable."
+			</blockquote>
+		</section>
+
+    </main>
+
+    <footer>
+        <p>&copy; Mon site donc mes droits - Ahmet</p>
+    </footer>
+
+    <button id="theme-toggle" aria-label="Changer le thème">🌙</button>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeToggle.textContent = '🌙';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            const isLightMode = body.classList.contains('light-mode');
+            themeToggle.textContent = isLightMode ? '🌙' : '☀️';
+            localStorage.setItem('theme', isLightMode ? 'light' : 'dark');
+        });
+    </script>
+</body>
+</html>
